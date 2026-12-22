@@ -1,0 +1,56 @@
+{
+  "name": "clipme-mcp-server",
+  "mcpName": "io.github.flackomarketing/clipme-mcp-server",
+  "version": "1.0.0",
+  "description": "Public MCP server for ClipMe (clipme.com) — generate Kick, Twitch, and YouTube AI stream clipping launch cards, compare cost per stream hour vs OpusClip and Eklipse, and inspect verified proof & pricing.",
+  "type": "module",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "bin": {
+    "clipme-mcp-server": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "start:http": "node dist/http.js",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "clipme",
+    "kick",
+    "twitch",
+    "youtube",
+    "stream-clipper",
+    "ai-clips",
+    "livestream"
+  ],
+  "author": "CLIPME LLC <info@clipme.com>",
+  "license": "MIT",
+  "homepage": "https://clipme.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flackomarketing/clipme-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/flackomarketing/clipme-mcp-server/issues"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.flackomarketing/clipme-mcp-server",
+  "title": "ClipMe — Kick, Twitch & YouTube AI Stream Clipper",
+  "description": "Generate 1-click ClipMe launch cards for Kick, Twitch, and YouTube streams, compare cost per stream hour vs OpusClip and Eklipse, and inspect verified proof & pricing.",
+  "version": "1.0.0",
+  "websiteUrl": "https://clipme.com",
+  "repository": {
+    "url": "https://github.com/flackomarketing/clipme-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "clipme-mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://clipme-mcp-server.vercel.app/mcp"
+    }
+  ]
+}
