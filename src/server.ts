@@ -66,15 +66,16 @@ export function createClipMeMcpServer(): McpServer {
           .describe("Public Kick, Twitch, or YouTube stream/VOD URL (e.g. https://kick.com/streamer/videos/...)."),
         duration_hours: z
           .number()
+          .finite()
           .positive()
-          .max(72)
+          .max(744)
           .optional()
           .describe("Optional stream duration in hours (e.g. 8)."),
         streams_per_month: z
           .number()
-          .int()
+          .finite()
           .positive()
-          .max(200)
+          .max(310)
           .optional()
           .describe("Optional number of streams clipped per month."),
         wants_live_24_7: z
@@ -133,20 +134,23 @@ export function createClipMeMcpServer(): McpServer {
       inputSchema: {
         hours_per_month: z
           .number()
+          .finite()
           .positive()
           .max(744)
           .optional()
           .describe("Total monthly stream hours to clip (defaults to 40h/mo when omitted)."),
         streams_per_month: z
           .number()
+          .finite()
           .positive()
-          .max(200)
+          .max(310)
           .optional()
           .describe("Number of streams per month."),
         hours_per_stream: z
           .number()
+          .finite()
           .positive()
-          .max(24)
+          .max(744)
           .optional()
           .describe("Average hours per stream (defaults to 8h stress-test baseline)."),
         platform: z
@@ -216,8 +220,9 @@ export function createClipMeMcpServer(): McpServer {
         url: z.string().describe("Public Kick, Twitch, or YouTube Live/VOD URL."),
         duration_hours: z
           .number()
+          .finite()
           .positive()
-          .max(72)
+          .max(744)
           .optional()
           .describe("Optional VOD length in hours (defaults to 8h)."),
       },

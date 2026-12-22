@@ -246,7 +246,7 @@ export function parseStreamUrl(rawUrl: string): ParsedStreamUrl | InvalidStreamU
     }
     parsed.hostname = "kick.com";
     parsed.pathname = pathname;
-    const isVod = /\/videos?\//i.test(pathname);
+    const isVod = /\/(videos?|clips?)\//i.test(pathname);
     return {
       ok: true,
       platform: "kick",
@@ -470,6 +470,18 @@ export function recommendPlan(params: {
 export function generateLaunchCard(
   input: LaunchCardInput,
 ): LaunchCardResult | InvalidStreamUrlError {
+  if (
+    !isPositiveFinite(input.duration_hours, 744) ||
+    !isPositiveFinite(input.streams_per_month, 310)
+  ) {
+    return {
+      ok: false,
+      error: "invalid_stream_url",
+      message: "Provide positive numeric bounds (duration_hours <= 744, streams_per_month <= 310).",
+      supported_platforms: ["kick", "twitch", "youtube"],
+    };
+  }
+
   const parsed = parseStreamUrl(input.url);
   if (!parsed.ok) {
     return parsed;
@@ -561,6 +573,7 @@ export interface CompareCostResult {
     monthly_opusclip_overage_hours: number;
     recommended_clipme_plan: ReturnType<typeof recommendPlan>;
   };
+  recommended_clipme_tier: ReturnType<typeof recommendPlan>;
   whop_partner_url: string;
 }
 
@@ -574,43 +587,54 @@ export function compareStreamClippingCosts(
 ): CompareCostResult | CompareCostError {
   if (
     !isPositiveFinite(input.hours_per_month, 744) ||
-    !isPositiveFinite(input.streams_per_month, 200) ||
-    !isPositiveFinite(input.hours_per_stream, 24)
+    !isPositiveFinite(input.streams_per_month, 310) ||
+    !isPositiveFinite(input.hours_per_stream, 744)
   ) {
     return {
       ok: false,
       error: "invalid_cost_parameters",
-      message: "Hours and stream counts must be positive finite numbers (hours_per_month <= 744).",
+      message: "Hours and stream counts must be positive finite numbers (hours <= 744, streams_per_month <= 310).",
     };
   }
 
   const platform: SupportedPlatform = input.platform ?? "kick";
   const needsLive = Boolean(input.needs_24_7_live);
 
-  let hoursPerStream = input.hours_per_stream ?? 8;
-  let streamsPerMonth = input.streams_per_month ?? 5;
+  let hoursPerStream: number;
+  let streamsPerMonth: number;
   let hoursPerMonth: number;
 
   if (input.hours_per_month !== undefined) {
     hoursPerMonth = Number(input.hours_per_month.toFixed(2));
-    if (input.hours_per_stream === undefined && input.streams_per_month !== undefined) {
+    if (input.hours_per_stream !== undefined && input.streams_per_month !== undefined) {
+      hoursPerStream = Number(input.hours_per_stream.toFixed(2));
+      streamsPerMonth = Number(input.streams_per_month.toFixed(2));
+    } else if (input.streams_per_month !== undefined) {
+      streamsPerMonth = Number(input.streams_per_month.toFixed(2));
       hoursPerStream = Number((hoursPerMonth / streamsPerMonth).toFixed(2));
-    } else if (input.streams_per_month === undefined) {
+    } else {
+      hoursPerStream =
+        input.hours_per_stream !== undefined
+          ? Number(input.hours_per_stream.toFixed(2))
+          : Number(Math.min(hoursPerMonth, 8).toFixed(2));
       streamsPerMonth = Math.max(1, Math.round(hoursPerMonth / hoursPerStream));
     }
   } else if (input.streams_per_month !== undefined || input.hours_per_stream !== undefined) {
+    streamsPerMonth = Number((input.streams_per_month ?? 1).toFixed(2));
+    hoursPerStream = Number((input.hours_per_stream ?? 8).toFixed(2));
     hoursPerMonth = Number((streamsPerMonth * hoursPerStream).toFixed(2));
-    if (hoursPerMonth > 744) {
-      return {
-        ok: false,
-        error: "invalid_cost_parameters",
-        message: "Calculated hours_per_month exceeds 744 hours in a month.",
-      };
-    }
   } else {
     hoursPerMonth = 40;
     streamsPerMonth = 5;
     hoursPerStream = 8;
+  }
+
+  if (hoursPerMonth <= 0 || hoursPerMonth > 744 || hoursPerStream <= 0 || hoursPerStream > 744) {
+    return {
+      ok: false,
+      error: "invalid_cost_parameters",
+      message: "Hours per month and hours per stream must be greater than 0 and at most 744.",
+    };
   }
 
   const recommended = recommendPlan({
@@ -641,6 +665,7 @@ export function compareStreamClippingCosts(
       monthly_opusclip_overage_hours: Math.max(0, Number((hoursPerMonth - 5).toFixed(2))),
       recommended_clipme_plan: recommended,
     },
+    recommended_clipme_tier: recommended,
     whop_partner_url: CLIPME_BRAND.whop_partner_url,
   };
 }
@@ -698,11 +723,11 @@ export function checkVodCompatibility(url: string, durationHours?: number) {
     return parsed;
   }
 
-  if (durationHours !== undefined && (!Number.isFinite(durationHours) || durationHours <= 0 || durationHours > 72)) {
+  if (durationHours !== undefined && (!Number.isFinite(durationHours) || durationHours <= 0 || durationHours > 744)) {
     return {
       ok: false as const,
       error: "invalid_duration_hours",
-      message: "duration_hours must be a positive number up to 72 hours.",
+      message: "duration_hours must be a positive number up to 744 hours.",
     };
   }
 
