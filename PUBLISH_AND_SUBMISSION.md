@@ -53,8 +53,12 @@ curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=clipme-mcp
 ## 3. Directory & Portal Submissions
 
 ### A. Open-Source GitHub PRs
-- **`appcypher/awesome-mcp-servers`:** Pull request submitted via `gh` CLI (see PR link in section 4 below once created).
+- **`wong2/awesome-mcp-servers` (Prepared Fork Branch & 1-Click PR):**
+  - Fork branch committed & pushed: `https://github.com/flackomarketing/awesome-mcp-servers-1/tree/add-clipme-mcp-server` (commit `f4f2361`, adds ClipMe alphabetically under `## Official Servers` between `ClickHouse` and `Cloudflare`).
+  - Note: automated `gh pr create` returned `CreatePullRequest` permission restriction on the CLI OAuth token (`gho_...`). Open the PR in 1 click via browser while signed into `flackomarketing`:
+    `https://github.com/wong2/awesome-mcp-servers/compare/main...flackomarketing:awesome-mcp-servers-1:add-clipme-mcp-server?expand=1`
 - **`punkpeye/awesome-mcp-servers` / `punkpeye/awesome-remote-mcp-servers`:** Requires a live Glama listing/connector badge first (step C below). Once Glama generates the badge URL, add the badge to `README.md` and submit a PR with `https://clipme-mcp-server.vercel.app/mcp` and `https://github.com/flackomarketing/clipme-mcp-server`.
+- *(Note: `appcypher/awesome-mcp-servers` is archived by its maintainer; `modelcontextprotocol/servers` only accepts issues, not external PRs.)*
 
 ### B. Smithery (`https://smithery.ai`) — GitHub OAuth Required
 1. Sign in at `https://smithery.ai` with GitHub (`flackomarketing`).
@@ -79,4 +83,5 @@ curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=clipme-mcp
 
 ## 4. Created GitHub Artifacts
 - Repository: `https://github.com/flackomarketing/clipme-mcp-server`
-- Directory PR: Pending creation / will be recorded here immediately after PR submission.
+- Prepared Directory Fork Branch (`wong2/awesome-mcp-servers`): `https://github.com/flackomarketing/awesome-mcp-servers-1/tree/add-clipme-mcp-server`
+- 1-Click PR URL (`wong2/awesome-mcp-servers`): `https://github.com/wong2/awesome-mcp-servers/compare/main...flackomarketing:awesome-mcp-servers-1:add-clipme-mcp-server?expand=1`
