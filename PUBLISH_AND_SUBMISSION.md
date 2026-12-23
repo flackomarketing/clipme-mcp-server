@@ -2,8 +2,8 @@
 
 - **Package Name:** `clipme-mcp-server` (optional org-scope variant below: `@clipme/mcp-server`)
 - **MCP Registry Name:** `io.github.flackomarketing/clipme-mcp-server`
-- **Live Remote Endpoint (Streamable HTTP):** `https://clipme-mcp-server.vercel.app/mcp`
-- **Service Metadata / Health Endpoints:** `https://clipme-mcp-server.vercel.app/` · `https://clipme-mcp-server.vercel.app/health`
+- **Live Remote Endpoint (Streamable HTTP):** `https://mcp.clipme.com/mcp`
+- **Service Metadata / Health Endpoints:** `https://mcp.clipme.com/` · `https://mcp.clipme.com/health`
 - **GitHub Repository:** `https://github.com/flackomarketing/clipme-mcp-server`
 - **Official Whop Storefront:** `https://whop.com/clipme-ef57/`
 
@@ -33,7 +33,7 @@ Then run `npm publish --access public`.
 
 ## 2. Official MCP Registry (`registry.modelcontextprotocol.io`)
 
-`server.json` is already configured with `$schema: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`, npm package `clipme-mcp-server`, and remote `streamable-http` endpoint `https://clipme-mcp-server.vercel.app/mcp`.
+`server.json` is already configured with `$schema: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`, npm package `clipme-mcp-server`, and remote `streamable-http` endpoint `https://mcp.clipme.com/mcp`.
 
 After running `npm publish --access public`:
 
@@ -57,25 +57,25 @@ curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=clipme-mcp
   - Fork branch committed & pushed: `https://github.com/flackomarketing/awesome-mcp-servers-1/tree/add-clipme-mcp-server` (commit `f4f2361`, adds ClipMe alphabetically under `## Official Servers` between `ClickHouse` and `Cloudflare`).
   - Note: automated `gh pr create` returned `CreatePullRequest` permission restriction on the CLI OAuth token (`gho_...`). Open the PR in 1 click via browser while signed into `flackomarketing`:
     `https://github.com/wong2/awesome-mcp-servers/compare/main...flackomarketing:awesome-mcp-servers-1:add-clipme-mcp-server?expand=1`
-- **`punkpeye/awesome-mcp-servers` / `punkpeye/awesome-remote-mcp-servers`:** Requires a live Glama listing/connector badge first (step C below). Once Glama generates the badge URL, add the badge to `README.md` and submit a PR with `https://clipme-mcp-server.vercel.app/mcp` and `https://github.com/flackomarketing/clipme-mcp-server`.
+- **`punkpeye/awesome-mcp-servers` / `punkpeye/awesome-remote-mcp-servers`:** Requires a live Glama listing/connector badge first (step C below). Once Glama generates the badge URL, add the badge to `README.md` and submit a PR with `https://mcp.clipme.com/mcp` and `https://github.com/flackomarketing/clipme-mcp-server`.
 - *(Note: `appcypher/awesome-mcp-servers` is archived by its maintainer; `modelcontextprotocol/servers` only accepts issues, not external PRs.)*
 
 ### B. Smithery (`https://smithery.ai`) — GitHub OAuth Required
 1. Sign in at `https://smithery.ai` with GitHub (`flackomarketing`).
 2. Click **Deploy / Submit Server** and select `https://github.com/flackomarketing/clipme-mcp-server` (already includes `smithery.yaml`).
-3. Alternatively, register the hosted Streamable HTTP endpoint `https://clipme-mcp-server.vercel.app/mcp`.
+3. Alternatively, register the hosted Streamable HTTP endpoint `https://mcp.clipme.com/mcp`.
 
 ### C. Glama (`https://glama.ai/mcp/servers`) — GitHub OAuth Required
 1. Sign in at `https://glama.ai` with GitHub (`flackomarketing`).
 2. Submit repository `https://github.com/flackomarketing/clipme-mcp-server` (already includes `glama.json` with `"maintainers": ["flackomarketing"]`).
-3. For remote connector listing at `https://glama.ai/mcp/connectors`, enter endpoint `https://clipme-mcp-server.vercel.app/mcp` and authentication `None` (public).
+3. For remote connector listing at `https://glama.ai/mcp/connectors`, enter endpoint `https://mcp.clipme.com/mcp` and authentication `None` (public).
 
 ### D. PulseMCP (`https://www.pulsemcp.com/servers`) — Web Form
 1. Open `https://www.pulsemcp.com/submit` (or `https://www.pulsemcp.com/servers`).
 2. Submit:
    - **Name:** `ClipMe`
    - **Repository URL:** `https://github.com/flackomarketing/clipme-mcp-server`
-   - **Remote MCP Endpoint:** `https://clipme-mcp-server.vercel.app/mcp`
+   - **Remote MCP Endpoint:** `https://mcp.clipme.com/mcp`
    - **Package:** `clipme-mcp-server` (`npx -y clipme-mcp-server`)
    - **Description:** `Turn Kick, Twitch, and YouTube Live/VOD URLs into 1-click ClipMe launch cards, compare cost per stream hour vs OpusClip and Eklipse, and inspect verified proof & pricing.`
 

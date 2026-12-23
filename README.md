@@ -9,7 +9,7 @@ Connect Claude Desktop, Cursor, OpenClaw, or any MCP client to:
 - Compute verified cost-per-hour and cost-per-minute comparisons against **OpusClip** and **Eklipse**
 - Inspect ClipMe plans (`$0` Starter, `$10` Rush, `$29/mo` or `$149/yr` Pro for `130h/mo`, `$99/mo` Studio 24/7 live clipping) and public proof walls
 
-**Live Remote MCP Endpoint (Streamable HTTP):** `https://clipme-mcp-server.vercel.app/mcp`  
+**Live Remote MCP Endpoint (Streamable HTTP):** `https://mcp.clipme.com/mcp`  
 **Glama MCP Server Listing:** `https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server`  
 **Official Whop Storefront:** `https://whop.com/clipme-ef57/`  
 **GitHub Repository:** `https://github.com/flackomarketing/clipme-mcp-server`
@@ -22,7 +22,7 @@ Connect Claude Desktop, Cursor, OpenClaw, or any MCP client to:
 
 Endpoint URL:
 ```text
-https://clipme-mcp-server.vercel.app/mcp
+https://mcp.clipme.com/mcp
 ```
 
 **Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
@@ -30,7 +30,7 @@ https://clipme-mcp-server.vercel.app/mcp
 {
   "mcpServers": {
     "clipme": {
-      "url": "https://clipme-mcp-server.vercel.app/mcp"
+      "url": "https://mcp.clipme.com/mcp"
     }
   }
 }
@@ -43,7 +43,7 @@ https://clipme-mcp-server.vercel.app/mcp
     "servers": {
       "clipme": {
         "transport": "streamable-http",
-        "url": "https://clipme-mcp-server.vercel.app/mcp"
+        "url": "https://mcp.clipme.com/mcp"
       }
     }
   }
