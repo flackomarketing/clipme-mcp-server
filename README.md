@@ -1,5 +1,7 @@
 # ClipMe MCP Server (`clipme-mcp-server`)
 
+[![ClipMe MCP Server](https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server)
+
 Official Model Context Protocol (MCP) server for **ClipMe** (`https://clipme.com`, **CLIPME LLC**, Miami, FL).
 
 Connect Claude Desktop, Cursor, OpenClaw, or any MCP client to:
@@ -8,6 +10,7 @@ Connect Claude Desktop, Cursor, OpenClaw, or any MCP client to:
 - Inspect ClipMe plans (`$0` Starter, `$10` Rush, `$29/mo` or `$149/yr` Pro for `130h/mo`, `$99/mo` Studio 24/7 live clipping) and public proof walls
 
 **Live Remote MCP Endpoint (Streamable HTTP):** `https://clipme-mcp-server.vercel.app/mcp`  
+**Glama MCP Server Listing:** `https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server`  
 **Official Whop Storefront:** `https://whop.com/clipme-ef57/`  
 **GitHub Repository:** `https://github.com/flackomarketing/clipme-mcp-server`
 
@@ -105,6 +108,16 @@ https://clipme-mcp-server.vercel.app/mcp
 ### Prompts (2)
 - `clip_my_stream` — Launch recommendation workflow for a Kick, Twitch, or YouTube URL
 - `compare_clippers_roi` — Cost-per-hour and feature ROI comparison workflow
+
+---
+
+## Try It on Glama
+
+[![ClipMe MCP Server](https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server/badge)](https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server)
+
+Explore the live server listing on [Glama MCP Servers](https://glama.ai/mcp/servers/flackomarketing/clipme-mcp-server) to:
+- Browse all 4 tools, 3 resources, and 2 prompts and check the server's quality score
+- Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
