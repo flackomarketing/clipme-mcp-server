@@ -18,7 +18,7 @@ Connect Claude Desktop, Cursor, OpenClaw, or any MCP client to:
 
 ## Quick Setup
 
-### Option 1: Remote Streamable HTTP (Zero Install)
+### Remote Streamable HTTP (Zero Install)
 
 Endpoint URL:
 ```text
@@ -50,45 +50,7 @@ https://mcp.clipme.com/mcp
 }
 ```
 
-### Option 2: Local Stdio (`npx`)
-
-**Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):**
-```json
-{
-  "mcpServers": {
-    "clipme": {
-      "command": "npx",
-      "args": ["-y", "clipme-mcp-server"]
-    }
-  }
-}
-```
-
-**Cursor (Stdio):**
-```json
-{
-  "mcpServers": {
-    "clipme": {
-      "command": "npx",
-      "args": ["-y", "clipme-mcp-server"]
-    }
-  }
-}
-```
-
-**OpenClaw (Stdio):**
-```json
-{
-  "mcp": {
-    "servers": {
-      "clipme": {
-        "command": "npx",
-        "args": ["-y", "clipme-mcp-server"]
-      }
-    }
-  }
-}
-```
+**Claude (web and desktop):** Settings → Connectors → Add custom connector → paste `https://mcp.clipme.com/mcp`. No sign-in needed.
 
 ---
 

@@ -11,6 +11,8 @@
 
 ## 1. 1-Command `npm publish`
 
+> Not published yet. Do not list an npm package or `npx` command anywhere until `https://registry.npmjs.org/clipme-mcp-server` shows ClipMe's own package.
+
 Local `npm whoami` is unauthenticated (`ENEEDAUTH`). Once logged into npm (`npm login`), publish publicly in one command from `mcp-server/`:
 
 ```bash
@@ -33,7 +35,7 @@ Then run `npm publish --access public`.
 
 ## 2. Official MCP Registry (`registry.modelcontextprotocol.io`)
 
-`server.json` is already configured with `$schema: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`, npm package `clipme-mcp-server`, and remote `streamable-http` endpoint `https://mcp.clipme.com/mcp`.
+`server.json` is already configured with `$schema: https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json` and remote `streamable-http` endpoint `https://mcp.clipme.com/mcp`.
 
 After running `npm publish --access public`:
 
@@ -76,7 +78,6 @@ curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=clipme-mcp
    - **Name:** `ClipMe`
    - **Repository URL:** `https://github.com/flackomarketing/clipme-mcp-server`
    - **Remote MCP Endpoint:** `https://mcp.clipme.com/mcp`
-   - **Package:** `clipme-mcp-server` (`npx -y clipme-mcp-server`)
    - **Description:** `Turn Kick, Twitch, and YouTube Live/VOD URLs into 1-click ClipMe launch cards, compare cost per stream hour vs OpusClip and Eklipse, and inspect verified proof & pricing.`
 
 ---

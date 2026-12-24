@@ -5,6 +5,6 @@ startCommand:
     properties: {}
   commandFunction: |-
     (config) => ({
-      command: 'npx',
-      args: ['-y', 'clipme-mcp-server']
+      command: 'node',
+      args: ['dist/cli.js']
     })
